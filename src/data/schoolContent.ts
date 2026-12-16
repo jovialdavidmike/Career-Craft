@@ -16,7 +16,7 @@ export type GalleryCategory =
 export interface GalleryPhotoItem {
   id: string;
   /**
-   * Path or URL to the compressed photo (for example: "/assets/aistudio/your-photo.jpg").
+   * Path or URL to the compressed photo (for example: "/assets/curated/mtn-frame-02.jpg").
    */
   image: string;
   title: string;
@@ -31,7 +31,7 @@ export interface GalleryPhotoItem {
 
 /**
  * ============================================================================
- * GALLERY PHOTOS DATA LIST
+ * GALLERY PHOTOS DATA LIST (12 Curated Photos — No Page Duplicates)
  * ============================================================================
  * HOW TO ADD A NEW PHOTO LATER:
  * 1. Place your compressed .jpg or .webp photo inside `public/photos/` (or `public/assets/`).
@@ -43,34 +43,14 @@ export interface GalleryPhotoItem {
  */
 export const GALLERY_PHOTOS: GalleryPhotoItem[] = [
   {
-    id: 'mtn-01',
-    image: '/assets/aistudio/IMG_20261107_145418_d8037748.jpg',
-    title: 'MTN mPulse Spelling Bee Regional Final 2026',
-    caption: 'Our students and staff representing Career Craft Academy at the MTN competition.',
-    alt: 'Career Craft Academy students in blue uniforms with staff on stage at the MTN mPulse Spelling Bee Regional Final 2026',
+    id: 'mtn-frame-02',
+    image: '/assets/curated/mtn-frame-02.jpg',
+    title: 'MTN mPulse Spelling Bee — Student Delegate',
+    caption: 'Our student in uniform at the MTN mPulse Spelling Bee 2026.',
+    alt: 'Career Craft Academy student wearing sky-blue shirt and red tie inside the MTN mPulse Spelling Bee 2026 frame',
     category: 'MTN Competition',
-    aspect: 'wide',
-    uploadHint: 'MTN mPulse Spelling Bee Regional Final 2026',
-  },
-  {
-    id: 'spelling-bee-04',
-    image: '/assets/aistudio/spelling-bee-04_2b39ff4a.jpg',
-    title: 'Millicent Ukachukwu Spelling Bee — Full Delegation',
-    caption: 'Our students and staff with the Third Place (Lower Primary) award and certificate.',
-    alt: 'Career Craft Academy students and staff on stage holding the Millicent Ukachukwu Spelling Bee Third Place award board',
-    category: 'Spelling Bee',
-    aspect: 'wide',
-    uploadHint: 'Millicent Ukachukwu Spelling Bee Delegation',
-  },
-  {
-    id: 'spelling-bee-03',
-    image: '/assets/aistudio/spelling-bee-03_7a40bcdc.jpg',
-    title: 'Certificate of Achievement — Spelling Bee',
-    caption: 'Presentation of the Millicent Ukachukwu Spelling Bee Certificate of Achievement.',
-    alt: 'Student and staff member holding a Millicent Ukachukwu Spelling Bee Certificate of Achievement',
-    category: 'Spelling Bee',
     aspect: 'tall',
-    uploadHint: 'Spelling Bee Certificate of Achievement',
+    uploadHint: 'MTN mPulse Spelling Bee 2026',
   },
   {
     id: 'classroom-02',
@@ -83,6 +63,26 @@ export const GALLERY_PHOTOS: GalleryPhotoItem[] = [
     uploadHint: 'Practical Science Demonstration',
   },
   {
+    id: 'mtn-frame-06',
+    image: '/assets/curated/mtn-frame-06.jpg',
+    title: 'MTN mPulse Spelling Bee — Representative',
+    caption: 'Career Craft Academy pupil representing the school at the MTN competition.',
+    alt: 'Career Craft Academy student in sky-blue uniform and red neck ribbon holding the MTN mPulse Spelling Bee 2026 frame',
+    category: 'MTN Competition',
+    aspect: 'tall',
+    uploadHint: 'MTN mPulse Spelling Bee 2026',
+  },
+  {
+    id: 'spelling-bee-03',
+    image: '/assets/aistudio/spelling-bee-03_7a40bcdc.jpg',
+    title: 'Certificate of Achievement — Spelling Bee',
+    caption: 'Presentation of the Millicent Ukachukwu Spelling Bee Certificate of Achievement.',
+    alt: 'Student and staff member holding a Millicent Ukachukwu Spelling Bee Certificate of Achievement',
+    category: 'Spelling Bee',
+    aspect: 'tall',
+    uploadHint: 'Spelling Bee Certificate of Achievement',
+  },
+  {
     id: 'mtn-02',
     image: '/assets/aistudio/mtn-02_0a2876c8.jpg',
     title: 'MTN mPulse Spelling Bee — Contestant Session',
@@ -91,16 +91,6 @@ export const GALLERY_PHOTOS: GalleryPhotoItem[] = [
     category: 'MTN Competition',
     aspect: 'wide',
     uploadHint: 'MTN mPulse Spelling Bee Contestants',
-  },
-  {
-    id: 'school-life-03',
-    image: '/assets/aistudio/school-life-03_644bf76b.jpg',
-    title: 'Teacher and Students Moment',
-    caption: 'Warm classroom rapport between teacher and learners at Career Craft Academy.',
-    alt: 'Smiling teacher taking a group photo with Career Craft Academy students inside the classroom',
-    category: 'Classroom & School Life',
-    aspect: 'tall',
-    uploadHint: 'Teacher and Students Moment',
   },
   {
     id: 'classroom-01',
@@ -113,14 +103,24 @@ export const GALLERY_PHOTOS: GalleryPhotoItem[] = [
     uploadHint: 'Focused Classroom Learning',
   },
   {
-    id: 'spelling-bee-02',
-    image: '/assets/aistudio/spelling-bee-02_05c954b4.jpg',
-    title: 'Spelling Bee Award Presentation',
-    caption: 'Michael Chukwuemeka with school leaders holding the Third Place Spelling Bee award.',
-    alt: 'Two Career Craft Academy staff members with student Michael Chukwuemeka holding the Third Place Spelling Bee award board',
-    category: 'Spelling Bee',
+    id: 'mtn-frame-05',
+    image: '/assets/curated/mtn-frame-05.jpg',
+    title: 'MTN mPulse Spelling Bee — Contestant Portrait',
+    caption: 'Our student smiling at the MTN mPulse Spelling Bee Abuja Regional Final 2026.',
+    alt: 'Career Craft Academy student smiling inside the MTN mPulse Spelling Bee 2026 frame',
+    category: 'MTN Competition',
     aspect: 'tall',
-    uploadHint: 'Spelling Bee Award Presentation',
+    uploadHint: 'MTN mPulse Spelling Bee 2026',
+  },
+  {
+    id: 'school-life-03',
+    image: '/assets/aistudio/school-life-03_644bf76b.jpg',
+    title: 'Teacher and Students Moment',
+    caption: 'Warm classroom rapport between teacher and learners at Career Craft Academy.',
+    alt: 'Smiling teacher taking a group photo with Career Craft Academy students inside the classroom',
+    category: 'Classroom & School Life',
+    aspect: 'tall',
+    uploadHint: 'Teacher and Students Moment',
   },
   {
     id: 'classroom-03',
@@ -133,6 +133,16 @@ export const GALLERY_PHOTOS: GalleryPhotoItem[] = [
     uploadHint: 'Hands-On Craft Activity',
   },
   {
+    id: 'spelling-bee-02',
+    image: '/assets/aistudio/spelling-bee-02_05c954b4.jpg',
+    title: 'Spelling Bee Award Presentation',
+    caption: 'Third Place (Lower Primary) award presentation with school leaders.',
+    alt: 'Two Career Craft Academy staff members with Lower Primary student holding the Third Place Spelling Bee award board',
+    category: 'Spelling Bee',
+    aspect: 'tall',
+    uploadHint: 'Spelling Bee Award Presentation',
+  },
+  {
     id: 'school-life-01',
     image: '/assets/aistudio/school-life-01_14ec40bd.jpg',
     title: 'School Assembly & Courtyard Gathering',
@@ -141,16 +151,6 @@ export const GALLERY_PHOTOS: GalleryPhotoItem[] = [
     category: 'Classroom & School Life',
     aspect: 'wide',
     uploadHint: 'School Courtyard Assembly',
-  },
-  {
-    id: 'spelling-bee-01',
-    image: '/assets/aistudio/spelling-bee-01_74f058b7.jpg',
-    title: 'Celebrating Spelling Bee Recognition on Campus',
-    caption: 'School leadership and award recipient outside the Career Craft Academy building.',
-    alt: 'School director, teacher, and Michael Chukwuemeka outdoors holding the Millicent Ukachukwu Spelling Bee award board',
-    category: 'Spelling Bee',
-    aspect: 'wide',
-    uploadHint: 'Spelling Bee Recognition on Campus',
   },
   {
     id: 'school-life-02',
@@ -205,6 +205,11 @@ export const SCHOOL_CONTENT = {
         'Our students and staff representing Career Craft Academy at the MTN mPulse Spelling Bee Regional Final 2026.',
       alt: 'Career Craft Academy students and staff on stage at the MTN mPulse Spelling Bee Regional Final 2026',
       uploadHint: 'Featured Competition Photo',
+    },
+    polaroidPhoto: {
+      image: '/assets/curated/mtn-frame-03.jpg',
+      alt: 'Smiling Career Craft Academy student in sky-blue uniform and red tie holding the MTN mPulse Spelling Bee 2026 frame',
+      caption: 'MTN mPulse 2026',
     },
     trustStrip: [
       {
@@ -305,14 +310,16 @@ export const SCHOOL_CONTENT = {
       {
         id: 'mtn-competition',
         title: 'MTN mPulse Spelling Bee',
-        image: '/assets/aistudio/IMG_20261107_145418_d8037748.jpg',
-        alt: 'Career Craft Academy students and staff at the MTN mPulse Spelling Bee Regional Final 2026',
-        caption: 'Our students at the MTN mPulse Spelling Bee Regional Final 2026.',
+        image: '/assets/curated/hansel-mtn-frame.jpg',
+        alt: 'Hansel Abraham holding the MTN mPulse Spelling Bee 2026 frame at the Abuja Regional Final',
+        caption:
+          'Hansel Abraham — Seventh Position, MTN mPulse Spelling Bee Abuja Regional Final, 7 November 2026',
         uploadHint: 'MTN mPulse Spelling Bee Highlight',
-        date: '2026 Regional Final [ADD EXACT DATE]',
+        date: '7 November 2026',
         activity:
-          'Career Craft Academy students represented the school in uniform alongside staff at the MTN mPulse Spelling Bee Regional Final 2026. [ADD MORE DETAILS — EDITABLE]',
-        result: '[CONFIRM FINAL PLACEMENT / NOTES WITH SCHOOL MANAGEMENT]',
+          'Career Craft Academy students represented the school at the MTN mPulse Spelling Bee Abuja Regional Final on 7 November 2026. [ADD MORE DETAILS — EDITABLE]',
+        result:
+          'Hansel Abraham — Seventh Position, MTN mPulse Spelling Bee Abuja Regional Final, 7 November 2026',
       },
       {
         id: 'spelling-bee-competition',
@@ -325,8 +332,7 @@ export const SCHOOL_CONTENT = {
         date: '25 April 2026 [CONFIRM DATE IF NEEDED]',
         activity:
           'A delegation of Career Craft Academy learners competed in Millicent Ukachukwu’s Spelling Bee Competition at British Nigerian Academy. [ADD MORE DETAILS — EDITABLE]',
-        result:
-          'Third Place (Lower Primary) — Michael Chukwuemeka (₦30,000 award) & Certificate of Achievement.',
+        result: 'Third Place (Lower Primary) — ₦30,000 award & Certificate of Achievement.',
       },
     ],
   },
@@ -370,6 +376,11 @@ export const SCHOOL_CONTENT = {
     heading: 'Partner With Career Craft Academy',
     intro:
       'We welcome collaboration with organisations, foundations, NGOs, and community sponsors committed to strengthening secondary education and practical skills in Abuja.',
+    featuredStudentPhoto: {
+      image: '/assets/curated/mtn-frame-04.jpg',
+      alt: 'Smiling Career Craft Academy student with braids in sky-blue uniform and red bow holding the MTN mPulse Spelling Bee 2026 frame',
+      caption: 'Our student representing Career Craft Academy at the MTN mPulse Spelling Bee 2026.',
+    },
     pillars: [
       {
         title: 'Laptops & ICT Equipment',

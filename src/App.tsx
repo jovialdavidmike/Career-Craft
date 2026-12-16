@@ -135,10 +135,10 @@ export default function App() {
                 </div>
               </div>
 
-              {/* Right Column: Hero Photo Scaling 1.05 -> 1.0 + Soft Navy Gradient + Floating Badge */}
-              <div className="lg:col-span-6 flex flex-col">
-                <figure className="flex-1 flex flex-col rounded-2xl overflow-hidden border border-[#D8E3EE] bg-[#F4F8FC] shadow-sm">
-                  <div className="relative flex-1 min-h-[260px] sm:min-h-[340px] lg:min-h-[380px] overflow-hidden">
+              {/* Right Column: Hero Photo Scaling 1.05 -> 1.0 + Soft Navy Gradient + Overlapping Polaroid + Floating Badge */}
+              <div className="lg:col-span-6 flex flex-col pt-2 sm:pt-3 pr-2 sm:pr-3">
+                <figure className="relative flex-1 flex flex-col rounded-2xl border border-[#D8E3EE] bg-[#F4F8FC] shadow-sm">
+                  <div className="relative flex-1 min-h-[260px] sm:min-h-[340px] lg:min-h-[380px] overflow-hidden rounded-t-2xl">
                     <div className="hero-photo-settle w-full h-full">
                       <SchoolMediaFrame
                         src={SCHOOL_CONTENT.hero.featuredPhoto.image}
@@ -174,7 +174,28 @@ export default function App() {
                       </div>
                     </div>
                   </div>
-                  <figcaption className="px-5 py-3.5 bg-[#F4F8FC] border-t border-[#D8E3EE] text-xs sm:text-sm text-[#475569]">
+
+                  {/* Overlapping Polaroid-style card on top-right corner */}
+                  <div
+                    className="hero-fade-rise absolute -top-3 -right-1.5 sm:-top-4 sm:-right-3 md:-right-4 z-10 w-20 sm:w-28 md:w-32 bg-white p-1 sm:p-1.5 pb-2 sm:pb-3 rounded-sm border border-[#D8E3EE] shadow-[0_14px_28px_-8px_rgba(19,43,79,0.34)] rotate-[3.5deg]"
+                    style={{ animationDelay: '580ms' }}
+                  >
+                    <div className="aspect-[4/5] w-full overflow-hidden bg-[#F4F8FC]">
+                      <img
+                        src={SCHOOL_CONTENT.hero.polaroidPhoto.image}
+                        alt={SCHOOL_CONTENT.hero.polaroidPhoto.alt}
+                        loading="eager"
+                        decoding="async"
+                        referrerPolicy="no-referrer"
+                        className="w-full h-full object-cover object-top"
+                      />
+                    </div>
+                    <p className="mt-1.5 text-center text-[10px] font-medium text-[#132B4F] tracking-tight">
+                      {SCHOOL_CONTENT.hero.polaroidPhoto.caption}
+                    </p>
+                  </div>
+
+                  <figcaption className="px-5 py-3.5 bg-[#F4F8FC] border-t border-[#D8E3EE] rounded-b-2xl text-xs sm:text-sm text-[#475569]">
                     {SCHOOL_CONTENT.hero.featuredPhoto.caption}
                   </figcaption>
                 </figure>
@@ -418,7 +439,7 @@ export default function App() {
                   style={{ '--reveal-delay': `${idx * 110}ms` } as CSSProperties}
                   className="card-lift bg-[#F4F8FC] border border-[#D8E3EE] rounded-2xl overflow-hidden flex flex-col group"
                 >
-                  <div className="aspect-[4/3] w-full overflow-hidden border-b border-[#D8E3EE]">
+                  <div className="aspect-square w-full overflow-hidden border-b border-[#D8E3EE]">
                     <SchoolMediaFrame
                       src={comp.image}
                       alt={comp.alt}
@@ -480,9 +501,28 @@ export default function App() {
                 <h2 className="font-display text-3xl sm:text-4xl font-semibold text-white tracking-tight">
                   {SCHOOL_CONTENT.partners.heading}
                 </h2>
-                <p className="mt-4 text-base text-white/80 leading-relaxed">
-                  {SCHOOL_CONTENT.partners.intro}
-                </p>
+                <div className="mt-5 grid grid-cols-1 sm:grid-cols-12 gap-5 items-center">
+                  <p className="sm:col-span-7 text-base text-white/85 leading-relaxed">
+                    {SCHOOL_CONTENT.partners.intro}
+                  </p>
+                  <figure className="sm:col-span-5">
+                    <div className="bg-white p-1.5 rounded-xl shadow-md overflow-hidden">
+                      <div className="aspect-[4/5] w-full overflow-hidden rounded-lg">
+                        <img
+                          src={SCHOOL_CONTENT.partners.featuredStudentPhoto.image}
+                          alt={SCHOOL_CONTENT.partners.featuredStudentPhoto.alt}
+                          loading="lazy"
+                          decoding="async"
+                          referrerPolicy="no-referrer"
+                          className="w-full h-full object-cover object-top"
+                        />
+                      </div>
+                    </div>
+                    <figcaption className="mt-2 text-[11px] text-[#7EC4EE]/90 leading-snug">
+                      {SCHOOL_CONTENT.partners.featuredStudentPhoto.caption}
+                    </figcaption>
+                  </figure>
+                </div>
 
                 <div className="mt-7 p-5 rounded-xl bg-[#1B3B6B] border border-white/15">
                   <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#7EC4EE]">

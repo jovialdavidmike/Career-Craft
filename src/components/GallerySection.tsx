@@ -13,7 +13,7 @@ const FILTER_OPTIONS: FilterValue[] = [
 ];
 
 const ASPECT_HEIGHT_CLASS: Record<GalleryPhotoItem['aspect'], string> = {
-  tall: 'aspect-[3/4]',
+  tall: 'aspect-[4/5]',
   wide: 'aspect-[4/3]',
   square: 'aspect-square',
 };
