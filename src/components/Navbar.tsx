@@ -15,6 +15,7 @@ const NAV_LINKS = [
 
 export function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
@@ -22,23 +23,45 @@ export function Navbar() {
         setMobileOpen(false);
       }
     };
+
+    const handleScroll = () => {
+      setScrolled(window.scrollY > 24);
+    };
+
+    handleScroll();
     window.addEventListener('keydown', handleKeyDown);
-    return () => window.removeEventListener('keydown', handleKeyDown);
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    return () => {
+      window.removeEventListener('keydown', handleKeyDown);
+      window.removeEventListener('scroll', handleScroll);
+    };
   }, []);
 
   return (
-    <header className="sticky top-0 z-40 bg-white/95 backdrop-blur-sm border-b border-[#E4E2DC]">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4 lg:gap-8">
+    <header
+      className={`sticky top-0 z-40 border-b border-[#D8E3EE] transition-[background-color,box-shadow] duration-200 ${
+        scrolled
+          ? 'bg-white/98 backdrop-blur-md shadow-[0_6px_24px_-10px_rgba(19,43,79,0.16)]'
+          : 'bg-white/95 backdrop-blur-sm shadow-none'
+      }`}
+    >
+      <div
+        className={`max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-4 lg:gap-8 transition-[height] duration-200 ${
+          scrolled ? 'h-14' : 'h-16'
+        }`}
+      >
         {/* Zone 1: Single-line School Brand Wordmark */}
         <a
           href="#home"
-          className="flex items-center gap-2.5 text-[#0B1F3A] whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#C8922A] rounded-sm"
+          className="flex items-center gap-2.5 text-[#132B4F] whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#B91C1C] rounded-sm"
         >
           {SCHOOL_CONTENT.identity.logoImage ? (
             <img
               src={SCHOOL_CONTENT.identity.logoImage}
               alt={`${SCHOOL_CONTENT.identity.name} logo`}
-              className="w-10 h-10 rounded-lg object-contain shrink-0"
+              className={`rounded-lg object-contain shrink-0 transition-transform duration-200 ${
+                scrolled ? 'w-9 h-9' : 'w-10 h-10'
+              }`}
               referrerPolicy="no-referrer"
             />
           ) : (
@@ -49,7 +72,7 @@ export function Navbar() {
           </span>
         </a>
 
-        {/* Zone 2: Clean single-line navigation links */}
+        {/* Zone 2: Clean single-line navigation links with gold underline sweep */}
         <nav
           aria-label="Primary Navigation"
           className="hidden lg:flex items-center gap-5 xl:gap-6 text-sm font-medium text-[#334155]"
@@ -58,7 +81,7 @@ export function Navbar() {
             <a
               key={link.href}
               href={link.href}
-              className="whitespace-nowrap shrink-0 py-1 border-b-2 border-transparent hover:text-[#0B1F3A] hover:border-[#C8922A] transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#C8922A]"
+              className="nav-link-sweep whitespace-nowrap shrink-0 py-1 hover:text-[#132B4F] transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#B91C1C]"
             >
               {link.label}
             </a>
@@ -69,7 +92,7 @@ export function Navbar() {
         <div className="flex items-center gap-2 shrink-0">
           <a
             href="#admissions"
-            className="hidden sm:inline-flex items-center justify-center px-4 py-2.5 min-h-[40px] text-xs sm:text-sm font-semibold text-white bg-[#0B1F3A] hover:bg-[#122D52] rounded-lg transition-colors duration-150 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C8922A]"
+            className="btn-shine hidden sm:inline-flex items-center justify-center px-4 py-2 min-h-[40px] text-xs sm:text-sm font-semibold text-white bg-[#132B4F] hover:bg-[#1B3B6B] rounded-lg transition-colors duration-150 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B91C1C]"
           >
             Apply / Enquire
           </a>
@@ -80,7 +103,7 @@ export function Navbar() {
             aria-expanded={mobileOpen}
             aria-controls="mobile-nav-drawer"
             aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
-            className="lg:hidden inline-flex items-center justify-center w-11 h-11 rounded-lg text-[#0B1F3A] hover:bg-[#F8F7F3] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C8922A]"
+            className="lg:hidden inline-flex items-center justify-center w-11 h-11 rounded-lg text-[#132B4F] hover:bg-[#F4F8FC] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B91C1C]"
           >
             {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
           </button>
@@ -92,14 +115,14 @@ export function Navbar() {
         <nav
           id="mobile-nav-drawer"
           aria-label="Mobile Navigation"
-          className="lg:hidden bg-white border-b border-[#E4E2DC] px-4 py-4 space-y-1 shadow-sm"
+          className="lg:hidden bg-white border-b border-[#D8E3EE] px-4 py-4 space-y-1 shadow-sm"
         >
           {NAV_LINKS.map((link) => (
             <a
               key={link.href}
               href={link.href}
               onClick={() => setMobileOpen(false)}
-              className="block px-3 py-3 min-h-[44px] text-sm font-medium text-[#0B1F3A] hover:bg-[#F8F7F3] rounded-lg transition-colors"
+              className="block px-3 py-3 min-h-[44px] text-sm font-medium text-[#132B4F] hover:bg-[#F4F8FC] rounded-lg transition-colors"
             >
               {link.label}
             </a>
@@ -108,7 +131,7 @@ export function Navbar() {
             <a
               href="#admissions"
               onClick={() => setMobileOpen(false)}
-              className="flex items-center justify-center w-full px-4 py-3 min-h-[44px] text-sm font-semibold text-white bg-[#0B1F3A] hover:bg-[#122D52] rounded-lg transition-colors"
+              className="btn-shine flex items-center justify-center w-full px-4 py-3 min-h-[44px] text-sm font-semibold text-white bg-[#B91C1C] hover:bg-[#991B1B] rounded-lg transition-colors"
             >
               Apply / Enquire
             </a>

@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useState, CSSProperties } from 'react';
 import {
   ArrowRight,
   Award,
@@ -10,6 +10,7 @@ import {
   Laptop,
   Mail,
   ShieldCheck,
+  Trophy,
   Wrench,
 } from 'lucide-react';
 import { SCHOOL_CONTENT } from './data/schoolContent';
@@ -19,17 +20,27 @@ import { GallerySection } from './components/GallerySection';
 import { AdmissionsSection } from './components/AdmissionsSection';
 import { ContactSection } from './components/ContactSection';
 import { AcademyCrest } from './components/AcademyCrest';
+import { BackToTop } from './components/BackToTop';
 
 const VALUE_ICONS = [GraduationCap, ShieldCheck, Wrench];
 const PARTNER_ICONS = [Laptop, FlaskConical, Award, Building2];
 
+const MARQUEE_TEXT =
+  'Primary & Secondary • Award-Winning Pupils • MTN mPulse Spelling Bee Regional Finalist 2026 • Abuja, Nigeria';
+
 export default function App() {
   const [contactTopic, setContactTopic] = useState('General Enquiry');
   const currentYear = new Date().getFullYear();
+  const headlineWords = SCHOOL_CONTENT.hero.headline.split(' ');
 
   useEffect(() => {
-    const elements = Array.from(document.querySelectorAll('.reveal-block'));
-    if (!('IntersectionObserver' in window)) {
+    const elements = Array.from(document.querySelectorAll<HTMLElement>('[data-reveal]'));
+    if (elements.length === 0) return;
+
+    if (
+      !('IntersectionObserver' in window) ||
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    ) {
       elements.forEach((el) => el.classList.add('is-visible'));
       return;
     }
@@ -43,7 +54,7 @@ export default function App() {
           }
         });
       },
-      { threshold: 0.08, rootMargin: '0px 0px -32px 0px' }
+      { threshold: 0.08, rootMargin: '0px 0px -36px 0px' }
     );
 
     elements.forEach((el) => observer.observe(el));
@@ -59,10 +70,10 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-white text-[#0B1F3A]">
+    <div className="min-h-screen flex flex-col bg-white text-[#132B4F]">
       <a
         href="#main-content"
-        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:px-4 focus:py-2 focus:bg-[#0B1F3A] focus:text-white focus:rounded-lg focus:text-sm focus:font-semibold"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:px-4 focus:py-2 focus:bg-[#132B4F] focus:text-white focus:rounded-lg focus:text-sm focus:font-semibold"
       >
         Skip to main content
       </a>
@@ -71,52 +82,99 @@ export default function App() {
 
       <main id="main-content" className="flex-1">
         {/* 1. HERO SECTION */}
-        <section id="home" className="bg-white pt-10 pb-14 sm:pt-16 sm:pb-20">
+        <section id="home" className="bg-white pt-10 pb-14 sm:pt-16 sm:pb-20 overflow-hidden">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-stretch">
-              {/* Left Column: Brand, Headline, Supporting Sentence, CTAs */}
+              {/* Left Column: Sequenced Headline Words, Subtext & CTAs */}
               <div className="lg:col-span-6 flex flex-col justify-center">
-                <p className="text-xs font-semibold tracking-widest uppercase text-[#9E6E16]">
+                <p
+                  className="hero-fade-rise text-xs font-semibold tracking-widest uppercase text-[#B91C1C]"
+                  style={{ animationDelay: '0ms' }}
+                >
                   {SCHOOL_CONTENT.hero.kicker}
                 </p>
-                <h1 className="mt-3 font-display text-4xl sm:text-5xl font-semibold text-[#0B1F3A] tracking-tight leading-[1.12]">
-                  {SCHOOL_CONTENT.hero.headline}
+
+                <h1 className="mt-3 font-display text-4xl sm:text-5xl font-semibold text-[#132B4F] tracking-tight leading-[1.12]">
+                  {headlineWords.map((word, index) => (
+                    <span key={`${word}-${index}`}>
+                      <span
+                        className="hero-word"
+                        style={{ animationDelay: `${60 + index * 48}ms` }}
+                      >
+                        {word}
+                      </span>
+                      {index < headlineWords.length - 1 ? ' ' : ''}
+                    </span>
+                  ))}
                 </h1>
-                <p className="mt-5 text-base sm:text-lg text-[#475569] leading-relaxed max-w-xl">
+
+                <p
+                  className="hero-fade-rise mt-5 text-base sm:text-lg text-[#475569] leading-relaxed max-w-xl"
+                  style={{ animationDelay: '420ms' }}
+                >
                   {SCHOOL_CONTENT.hero.supportingSentence}
                 </p>
 
-                <div className="mt-8 flex flex-wrap items-center gap-3.5">
+                <div
+                  className="hero-fade-rise mt-8 flex flex-wrap items-center gap-3.5"
+                  style={{ animationDelay: '520ms' }}
+                >
                   <a
                     href="#admissions"
-                    className="inline-flex items-center justify-center gap-2 px-6 py-3.5 min-h-[44px] text-sm font-semibold text-[#0B1F3A] bg-[#E5B54F] hover:bg-[#D4A138] rounded-lg transition-colors duration-150 whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0B1F3A]"
+                    className="btn-shine inline-flex items-center justify-center gap-2 px-6 py-3.5 min-h-[44px] text-sm font-semibold text-white bg-[#B91C1C] hover:bg-[#991B1B] rounded-lg transition-colors duration-150 whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#132B4F]"
                   >
                     <span>{SCHOOL_CONTENT.hero.primaryCta}</span>
                     <ArrowRight className="w-4 h-4" aria-hidden="true" />
                   </a>
                   <a
                     href="#gallery"
-                    className="inline-flex items-center justify-center px-6 py-3.5 min-h-[44px] text-sm font-semibold text-[#0B1F3A] bg-[#F8F7F3] hover:bg-[#F1EFE8] border border-[#CBD5E1] rounded-lg transition-colors duration-150 whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C8922A]"
+                    className="btn-shine inline-flex items-center justify-center px-6 py-3.5 min-h-[44px] text-sm font-semibold text-[#132B4F] bg-[#F4F8FC] hover:bg-[#E6F1FA] border border-[#CBD5E1] rounded-lg transition-colors duration-150 whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B91C1C]"
                   >
                     {SCHOOL_CONTENT.hero.secondaryCta}
                   </a>
                 </div>
               </div>
 
-              {/* Right Column: Featured Competition Photo */}
+              {/* Right Column: Hero Photo Scaling 1.05 -> 1.0 + Soft Navy Gradient + Floating Badge */}
               <div className="lg:col-span-6 flex flex-col">
-                <figure className="flex-1 flex flex-col rounded-2xl overflow-hidden border border-[#E4E2DC] bg-[#F8F7F3] shadow-sm">
-                  <div className="flex-1 min-h-[260px] sm:min-h-[340px] lg:min-h-[380px]">
-                    <SchoolMediaFrame
-                      src={SCHOOL_CONTENT.hero.featuredPhoto.image}
-                      alt={SCHOOL_CONTENT.hero.featuredPhoto.alt}
-                      title={SCHOOL_CONTENT.hero.featuredPhoto.title}
-                      uploadHint={SCHOOL_CONTENT.hero.featuredPhoto.uploadHint}
-                      categoryLabel="Featured Showcase"
-                      priority
+                <figure className="flex-1 flex flex-col rounded-2xl overflow-hidden border border-[#D8E3EE] bg-[#F4F8FC] shadow-sm">
+                  <div className="relative flex-1 min-h-[260px] sm:min-h-[340px] lg:min-h-[380px] overflow-hidden">
+                    <div className="hero-photo-settle w-full h-full">
+                      <SchoolMediaFrame
+                        src={SCHOOL_CONTENT.hero.featuredPhoto.image}
+                        alt={SCHOOL_CONTENT.hero.featuredPhoto.alt}
+                        title={SCHOOL_CONTENT.hero.featuredPhoto.title}
+                        uploadHint={SCHOOL_CONTENT.hero.featuredPhoto.uploadHint}
+                        categoryLabel="Featured Showcase"
+                        priority
+                      />
+                    </div>
+
+                    {/* Soft navy gradient settling over bottom edge for quiet legibility */}
+                    <div
+                      aria-hidden="true"
+                      className="hero-scrim-settle pointer-events-none absolute inset-0 bg-gradient-to-t from-[#132B4F]/65 via-[#132B4F]/15 to-transparent"
                     />
+
+                    {/* Subtle floating achievement badge entering last */}
+                    <div className="hero-badge-float absolute bottom-4 left-4 right-4 sm:right-auto max-w-sm bg-[#132B4F]/92 backdrop-blur-sm border border-[#7EC4EE]/35 rounded-xl px-4 py-2.5 text-white shadow-md">
+                      <div className="flex items-center gap-2.5">
+                        <Trophy
+                          className="w-4 h-4 text-[#C8922A] shrink-0"
+                          aria-hidden="true"
+                        />
+                        <div className="min-w-0">
+                          <p className="text-[11px] font-semibold uppercase tracking-wider text-[#7EC4EE]">
+                            Verified Showcase
+                          </p>
+                          <p className="text-xs sm:text-sm font-medium text-white truncate">
+                            MTN mPulse Spelling Bee Regional Finalist 2026
+                          </p>
+                        </div>
+                      </div>
+                    </div>
                   </div>
-                  <figcaption className="px-5 py-3.5 bg-[#F8F7F3] border-t border-[#E4E2DC] text-xs sm:text-sm text-[#475569]">
+                  <figcaption className="px-5 py-3.5 bg-[#F4F8FC] border-t border-[#D8E3EE] text-xs sm:text-sm text-[#475569]">
                     {SCHOOL_CONTENT.hero.featuredPhoto.caption}
                   </figcaption>
                 </figure>
@@ -124,14 +182,19 @@ export default function App() {
             </div>
 
             {/* Trust Strip Below Hero Split */}
-            <div className="mt-10 sm:mt-14 pt-8 border-t border-[#E4E2DC] grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            <div className="mt-10 sm:mt-14 pt-8 border-t border-[#D8E3EE] grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
               {SCHOOL_CONTENT.hero.trustStrip.map((item, idx) => (
-                <div key={item.label} className="flex items-start gap-3">
-                  <span className="text-xs font-semibold text-[#9E6E16] tabular-nums mt-0.5">
+                <div
+                  key={item.label}
+                  data-reveal
+                  style={{ '--reveal-delay': `${idx * 90}ms` } as CSSProperties}
+                  className="flex items-start gap-3"
+                >
+                  <span className="text-xs font-semibold text-[#B91C1C] tabular-nums mt-0.5">
                     0{idx + 1}
                   </span>
                   <div>
-                    <p className="text-sm font-semibold text-[#0B1F3A]">{item.label}</p>
+                    <p className="text-sm font-semibold text-[#132B4F]">{item.label}</p>
                     <p className="mt-0.5 text-xs text-[#64748B]">{item.detail}</p>
                   </div>
                 </div>
@@ -140,12 +203,36 @@ export default function App() {
           </div>
         </section>
 
+        {/* SLOW, ELEGANT MARQUEE STRIP UNDER HERO */}
+        <div
+          className="marquee-wrapper bg-[#132B4F] text-white border-y border-white/10 overflow-hidden py-3.5 select-none"
+          aria-label="School highlights"
+        >
+          <div className="marquee-track">
+            {[0, 1, 2, 3].map((copyIdx) => (
+              <span
+                key={copyIdx}
+                aria-hidden={copyIdx > 0}
+                className="inline-flex items-center text-xs sm:text-sm font-medium tracking-wide text-white/90 whitespace-nowrap px-6"
+              >
+                <span className="text-[#C8922A] mr-6" aria-hidden="true">
+                  •
+                </span>
+                {MARQUEE_TEXT}
+              </span>
+            ))}
+          </div>
+        </div>
+
         {/* 2. WELCOME / ABOUT */}
-        <section id="about" className="py-16 sm:py-24 bg-[#F8F7F3] border-y border-[#E4E2DC]">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 reveal-block">
+        <section id="about" className="py-16 sm:py-24 bg-[#F4F8FC] border-b border-[#D8E3EE]">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
               {/* School Head Welcome Placeholder */}
-              <div className="lg:col-span-5 bg-white border border-[#E4E2DC] rounded-2xl p-6 sm:p-8">
+              <div
+                data-reveal
+                className="card-lift lg:col-span-5 bg-white border border-[#D8E3EE] rounded-2xl p-6 sm:p-8"
+              >
                 <div className="flex items-center gap-3.5 mb-4">
                   {SCHOOL_CONTENT.identity.logoImage ? (
                     <img
@@ -159,7 +246,7 @@ export default function App() {
                     <AcademyCrest className="w-10 h-10 shrink-0" variant="navy" />
                   )}
                   <div>
-                    <p className="text-xs font-semibold tracking-widest uppercase text-[#9E6E16]">
+                    <p className="text-xs font-semibold tracking-widest uppercase text-[#B91C1C]">
                       {SCHOOL_CONTENT.welcome.sectionEyebrow}
                     </p>
                     <p className="text-xs font-medium text-[#64748B]">
@@ -167,7 +254,7 @@ export default function App() {
                     </p>
                   </div>
                 </div>
-                <h2 className="font-display text-2xl sm:text-3xl font-semibold text-[#0B1F3A] tracking-tight">
+                <h2 className="font-display text-2xl sm:text-3xl font-semibold text-[#132B4F] tracking-tight">
                   {SCHOOL_CONTENT.welcome.heading}
                 </h2>
 
@@ -177,8 +264,8 @@ export default function App() {
                   ))}
                 </div>
 
-                <div className="mt-6 pt-5 border-t border-[#E4E2DC]">
-                  <p className="text-sm font-semibold text-[#0B1F3A]">
+                <div className="mt-6 pt-5 border-t border-[#D8E3EE]">
+                  <p className="text-sm font-semibold text-[#132B4F]">
                     {SCHOOL_CONTENT.welcome.headName}
                   </p>
                   <p className="mt-0.5 text-xs text-[#64748B]">{SCHOOL_CONTENT.welcome.headTitle}</p>
@@ -187,11 +274,11 @@ export default function App() {
 
               {/* Three Value Cards */}
               <div className="lg:col-span-7 space-y-5">
-                <div className="pb-2">
-                  <p className="text-xs font-semibold tracking-widest uppercase text-[#9E6E16]">
+                <div data-reveal className="pb-2">
+                  <p className="text-xs font-semibold tracking-widest uppercase text-[#B91C1C]">
                     Our Guiding Pillars
                   </p>
-                  <h3 className="mt-1 font-display text-2xl font-semibold text-[#0B1F3A]">
+                  <h3 className="mt-1 font-display text-2xl font-semibold text-[#132B4F]">
                     What Shapes Daily Life at Career Craft Academy
                   </h3>
                 </div>
@@ -202,18 +289,20 @@ export default function App() {
                     return (
                       <div
                         key={value.title}
-                        className="bg-white border border-[#E4E2DC] rounded-2xl p-6 flex items-start gap-4"
+                        data-reveal
+                        style={{ '--reveal-delay': `${idx * 95}ms` } as CSSProperties}
+                        className="card-lift bg-white border border-[#D8E3EE] rounded-2xl p-6 flex items-start gap-4"
                       >
-                        <div className="w-11 h-11 rounded-xl bg-[#0B1F3A] text-[#E5B54F] flex items-center justify-center shrink-0">
+                        <div className="w-11 h-11 rounded-xl bg-[#132B4F] text-[#7EC4EE] flex items-center justify-center shrink-0">
                           <Icon className="w-5 h-5" aria-hidden="true" />
                         </div>
                         <div>
-                          <div className="flex items-center gap-2 text-xs text-[#9E6E16] font-semibold tabular-nums">
+                          <div className="flex items-center gap-2 text-xs text-[#B91C1C] font-semibold tabular-nums">
                             <span>{value.number}</span>
                             <span aria-hidden="true">·</span>
                             <span>Core Value</span>
                           </div>
-                          <h4 className="mt-1 font-display text-xl font-semibold text-[#0B1F3A]">
+                          <h4 className="mt-1 font-display text-xl font-semibold text-[#132B4F]">
                             {value.title}
                           </h4>
                           <p className="mt-1.5 text-sm sm:text-base text-[#475569] leading-relaxed">
@@ -231,12 +320,12 @@ export default function App() {
 
         {/* 3. ACADEMICS */}
         <section id="academics" className="py-16 sm:py-24 bg-white">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 reveal-block">
-            <div className="max-w-2xl mb-12">
-              <p className="text-xs font-semibold tracking-widest uppercase text-[#9E6E16] mb-2">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div data-reveal className="max-w-2xl mb-12">
+              <p className="text-xs font-semibold tracking-widest uppercase text-[#B91C1C] mb-2">
                 {SCHOOL_CONTENT.academics.sectionEyebrow}
               </p>
-              <h2 className="font-display text-3xl sm:text-4xl font-semibold text-[#0B1F3A] tracking-tight">
+              <h2 className="font-display text-3xl sm:text-4xl font-semibold text-[#132B4F] tracking-tight">
                 {SCHOOL_CONTENT.academics.heading}
               </h2>
               <p className="mt-3 text-base text-[#475569] leading-relaxed">
@@ -245,20 +334,22 @@ export default function App() {
             </div>
 
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-              {SCHOOL_CONTENT.academics.levels.map((level) => (
+              {SCHOOL_CONTENT.academics.levels.map((level, idx) => (
                 <article
                   key={level.code}
-                  className="bg-[#F8F7F3] border border-[#E4E2DC] rounded-2xl p-6 sm:p-8 flex flex-col justify-between"
+                  data-reveal
+                  style={{ '--reveal-delay': `${idx * 110}ms` } as CSSProperties}
+                  className="card-lift bg-[#F4F8FC] border border-[#D8E3EE] rounded-2xl p-6 sm:p-8 flex flex-col justify-between"
                 >
                   <div>
-                    <div className="flex items-center justify-between gap-4 pb-4 border-b border-[#E4E2DC]">
-                      <span className="text-xs font-semibold tracking-widest uppercase text-[#9E6E16]">
+                    <div className="flex items-center justify-between gap-4 pb-4 border-b border-[#D8E3EE]">
+                      <span className="text-xs font-semibold tracking-widest uppercase text-[#B91C1C]">
                         {level.code}
                       </span>
-                      <BookOpen className="w-5 h-5 text-[#0B1F3A]" aria-hidden="true" />
+                      <BookOpen className="w-5 h-5 text-[#132B4F]" aria-hidden="true" />
                     </div>
 
-                    <h3 className="mt-5 font-display text-2xl font-semibold text-[#0B1F3A]">
+                    <h3 className="mt-5 font-display text-2xl font-semibold text-[#132B4F]">
                       {level.title}
                     </h3>
                     <p className="mt-2.5 text-sm sm:text-base text-[#475569] leading-relaxed">
@@ -266,14 +357,14 @@ export default function App() {
                     </p>
 
                     <div className="mt-6">
-                      <p className="text-xs font-semibold uppercase tracking-wider text-[#0B1F3A] mb-3">
+                      <p className="text-xs font-semibold uppercase tracking-wider text-[#132B4F] mb-3">
                         Key Subjects Offered
                       </p>
                       <ul className="grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-2.5 text-sm text-[#334155]">
                         {level.subjects.map((subject) => (
                           <li key={subject} className="flex items-center gap-2">
                             <span
-                              className="w-1.5 h-1.5 rounded-full bg-[#C8922A] shrink-0"
+                              className="w-1.5 h-1.5 rounded-full bg-[#B91C1C] shrink-0"
                               aria-hidden="true"
                             />
                             <span>{subject}</span>
@@ -283,7 +374,7 @@ export default function App() {
                     </div>
                   </div>
 
-                  <p className="mt-6 pt-4 border-t border-[#E4E2DC] text-xs text-[#64748B]">
+                  <p className="mt-6 pt-4 border-t border-[#D8E3EE] text-xs text-[#64748B]">
                     {level.note}
                   </p>
                 </article>
@@ -293,14 +384,17 @@ export default function App() {
         </section>
 
         {/* 4. COMPETITIONS AND ACHIEVEMENTS */}
-        <section id="competitions" className="py-16 sm:py-24 bg-white border-t border-[#E4E2DC]">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 reveal-block">
-            <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+        <section id="competitions" className="py-16 sm:py-24 bg-white border-t border-[#D8E3EE]">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div
+              data-reveal
+              className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12"
+            >
               <div className="max-w-2xl">
-                <p className="text-xs font-semibold tracking-widest uppercase text-[#9E6E16] mb-2">
+                <p className="text-xs font-semibold tracking-widest uppercase text-[#B91C1C] mb-2">
                   {SCHOOL_CONTENT.competitions.sectionEyebrow}
                 </p>
-                <h2 className="font-display text-3xl sm:text-4xl font-semibold text-[#0B1F3A] tracking-tight">
+                <h2 className="font-display text-3xl sm:text-4xl font-semibold text-[#132B4F] tracking-tight">
                   {SCHOOL_CONTENT.competitions.heading}
                 </h2>
                 <p className="mt-3 text-base text-[#475569] leading-relaxed">
@@ -309,7 +403,7 @@ export default function App() {
               </div>
               <a
                 href="#gallery"
-                className="inline-flex items-center gap-2 text-sm font-semibold text-[#0B1F3A] hover:text-[#9E6E16] transition-colors whitespace-nowrap shrink-0"
+                className="inline-flex items-center gap-2 text-sm font-semibold text-[#132B4F] hover:text-[#B91C1C] transition-colors whitespace-nowrap shrink-0"
               >
                 <span>See all competition photos</span>
                 <ArrowRight className="w-4 h-4" aria-hidden="true" />
@@ -320,9 +414,11 @@ export default function App() {
               {SCHOOL_CONTENT.competitions.highlights.map((comp, idx) => (
                 <article
                   key={comp.id}
-                  className="bg-[#F8F7F3] border border-[#E4E2DC] rounded-2xl overflow-hidden flex flex-col"
+                  data-reveal
+                  style={{ '--reveal-delay': `${idx * 110}ms` } as CSSProperties}
+                  className="card-lift bg-[#F4F8FC] border border-[#D8E3EE] rounded-2xl overflow-hidden flex flex-col group"
                 >
-                  <div className="aspect-[4/3] w-full overflow-hidden border-b border-[#E4E2DC]">
+                  <div className="aspect-[4/3] w-full overflow-hidden border-b border-[#D8E3EE]">
                     <SchoolMediaFrame
                       src={comp.image}
                       alt={comp.alt}
@@ -330,17 +426,18 @@ export default function App() {
                       uploadHint={comp.uploadHint}
                       categoryLabel="Student Competition"
                       variant={idx % 2 === 0 ? 'navy' : 'warm'}
+                      className="transition-transform duration-500 ease-out group-hover:scale-[1.03]"
                     />
                   </div>
 
                   <div className="p-6 sm:p-8 flex-1 flex flex-col justify-between">
                     <div>
                       <div className="flex flex-wrap items-center gap-2 text-xs text-[#64748B]">
-                        <Compass className="w-3.5 h-3.5 text-[#9E6E16]" aria-hidden="true" />
-                        <span className="font-medium text-[#9E6E16]">{comp.date}</span>
+                        <Compass className="w-3.5 h-3.5 text-[#B91C1C]" aria-hidden="true" />
+                        <span className="font-semibold text-[#B91C1C]">{comp.date}</span>
                       </div>
 
-                      <h3 className="mt-2 font-display text-2xl font-semibold text-[#0B1F3A]">
+                      <h3 className="mt-2 font-display text-2xl font-semibold text-[#132B4F]">
                         {comp.title}
                       </h3>
 
@@ -353,11 +450,11 @@ export default function App() {
                       </p>
                     </div>
 
-                    <div className="mt-6 pt-4 border-t border-[#E4E2DC]">
+                    <div className="mt-6 pt-4 border-t border-[#D8E3EE]">
                       <p className="text-xs uppercase tracking-wider text-[#64748B]">
                         Outcome / Management Note
                       </p>
-                      <p className="mt-1 text-sm font-medium text-[#0B1F3A]">{comp.result}</p>
+                      <p className="mt-1 text-sm font-medium text-[#132B4F]">{comp.result}</p>
                     </div>
                   </div>
                 </article>
@@ -373,11 +470,11 @@ export default function App() {
         <AdmissionsSection />
 
         {/* 7. PARTNER WITH US (COMPANIES, NGOS & SPONSORS) */}
-        <section id="partners" className="py-16 sm:py-24 bg-[#0B1F3A] text-white">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 reveal-block">
+        <section id="partners" className="py-16 sm:py-24 bg-[#132B4F] text-white">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
-              <div className="lg:col-span-5">
-                <p className="text-xs font-semibold tracking-widest uppercase text-[#E5B54F] mb-2">
+              <div data-reveal className="lg:col-span-5">
+                <p className="text-xs font-semibold tracking-widest uppercase text-[#7EC4EE] mb-2">
                   {SCHOOL_CONTENT.partners.sectionEyebrow}
                 </p>
                 <h2 className="font-display text-3xl sm:text-4xl font-semibold text-white tracking-tight">
@@ -387,15 +484,15 @@ export default function App() {
                   {SCHOOL_CONTENT.partners.intro}
                 </p>
 
-                <div className="mt-7 p-5 rounded-xl bg-[#122D52] border border-white/15">
-                  <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#E5B54F]">
+                <div className="mt-7 p-5 rounded-xl bg-[#1B3B6B] border border-white/15">
+                  <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#7EC4EE]">
                     <Mail className="w-4 h-4" aria-hidden="true" />
                     <span>{SCHOOL_CONTENT.partners.officialEmailLabel}</span>
                   </div>
                   <p className="mt-1.5 text-base font-semibold text-white">
                     {SCHOOL_CONTENT.contact.email}
                   </p>
-                  <p className="mt-1 text-xs text-white/70">
+                  <p className="mt-1 text-xs text-white/75">
                     For formal sponsorship letters, CSR proposals, and equipment donations.
                   </p>
                 </div>
@@ -404,7 +501,7 @@ export default function App() {
                   <button
                     type="button"
                     onClick={handlePartnerClick}
-                    className="inline-flex items-center justify-center gap-2 px-6 py-3.5 min-h-[44px] text-sm font-semibold text-[#0B1F3A] bg-[#E5B54F] hover:bg-[#D4A138] rounded-lg transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                    className="btn-shine inline-flex items-center justify-center gap-2 px-6 py-3.5 min-h-[44px] text-sm font-semibold text-white bg-[#B91C1C] hover:bg-[#991B1B] rounded-lg transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
                   >
                     <span>{SCHOOL_CONTENT.partners.ctaLabel}</span>
                     <ArrowRight className="w-4 h-4" aria-hidden="true" />
@@ -418,9 +515,11 @@ export default function App() {
                   return (
                     <div
                       key={pillar.title}
-                      className="bg-[#122D52] border border-white/12 rounded-2xl p-6"
+                      data-reveal
+                      style={{ '--reveal-delay': `${idx * 90}ms` } as CSSProperties}
+                      className="card-lift bg-[#1B3B6B] border border-white/12 rounded-2xl p-6"
                     >
-                      <div className="w-10 h-10 rounded-lg bg-[#0B1F3A] text-[#E5B54F] flex items-center justify-center">
+                      <div className="w-10 h-10 rounded-lg bg-[#132B4F] text-[#7EC4EE] flex items-center justify-center">
                         <Icon className="w-5 h-5" aria-hidden="true" />
                       </div>
                       <h3 className="mt-4 font-display text-xl font-semibold text-white">
@@ -439,12 +538,12 @@ export default function App() {
 
         {/* 8. NEWS AND EVENTS */}
         <section id="news" className="py-16 sm:py-24 bg-white">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 reveal-block">
-            <div className="max-w-2xl mb-12">
-              <p className="text-xs font-semibold tracking-widest uppercase text-[#9E6E16] mb-2">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div data-reveal className="max-w-2xl mb-12">
+              <p className="text-xs font-semibold tracking-widest uppercase text-[#B91C1C] mb-2">
                 {SCHOOL_CONTENT.news.sectionEyebrow}
               </p>
-              <h2 className="font-display text-3xl sm:text-4xl font-semibold text-[#0B1F3A] tracking-tight">
+              <h2 className="font-display text-3xl sm:text-4xl font-semibold text-[#132B4F] tracking-tight">
                 {SCHOOL_CONTENT.news.heading}
               </h2>
               <p className="mt-3 text-base text-[#475569] leading-relaxed">
@@ -453,18 +552,20 @@ export default function App() {
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-              {SCHOOL_CONTENT.news.items.map((item) => (
+              {SCHOOL_CONTENT.news.items.map((item, idx) => (
                 <article
                   key={item.id}
-                  className="bg-[#F8F7F3] border border-[#E4E2DC] rounded-2xl p-6 flex flex-col justify-between"
+                  data-reveal
+                  style={{ '--reveal-delay': `${idx * 95}ms` } as CSSProperties}
+                  className="card-lift bg-[#F4F8FC] border border-[#D8E3EE] rounded-2xl p-6 flex flex-col justify-between"
                 >
                   <div>
                     <div className="flex flex-wrap items-center gap-2 text-xs text-[#64748B]">
-                      <span className="font-semibold text-[#9E6E16]">{item.category}</span>
+                      <span className="font-semibold text-[#B91C1C]">{item.category}</span>
                       <span aria-hidden="true">·</span>
                       <span>{item.date}</span>
                     </div>
-                    <h3 className="mt-3 font-display text-xl font-semibold text-[#0B1F3A] leading-snug">
+                    <h3 className="mt-3 font-display text-xl font-semibold text-[#132B4F] leading-snug">
                       {item.title}
                     </h3>
                     <p className="mt-2.5 text-sm text-[#475569] leading-relaxed">{item.summary}</p>
@@ -472,7 +573,7 @@ export default function App() {
 
                   <a
                     href="#contact"
-                    className="mt-6 inline-flex items-center gap-1.5 text-xs font-semibold text-[#0B1F3A] hover:text-[#9E6E16] transition-colors"
+                    className="mt-6 inline-flex items-center gap-1.5 text-xs font-semibold text-[#132B4F] hover:text-[#B91C1C] transition-colors"
                   >
                     <span>Request update from office</span>
                     <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
@@ -488,7 +589,7 @@ export default function App() {
       </main>
 
       {/* 10. FOOTER */}
-      <footer className="bg-[#071426] text-white border-t border-white/10">
+      <footer className="bg-[#0C1C36] text-white border-t border-white/10">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
           <div className="grid grid-cols-1 md:grid-cols-12 gap-10">
             <div className="md:col-span-5">
@@ -502,7 +603,7 @@ export default function App() {
                     referrerPolicy="no-referrer"
                   />
                 ) : (
-                  <AcademyCrest className="w-8 h-8 shrink-0" variant="gold" />
+                  <AcademyCrest className="w-8 h-8 shrink-0" variant="sky" />
                 )}
                 <span className="font-display text-xl font-semibold text-white">
                   {SCHOOL_CONTENT.identity.name}
@@ -514,7 +615,7 @@ export default function App() {
             </div>
 
             <div className="md:col-span-3">
-              <p className="text-xs font-semibold uppercase tracking-widest text-[#E5B54F]">
+              <p className="text-xs font-semibold uppercase tracking-widest text-[#7EC4EE]">
                 Quick Links
               </p>
               <ul className="mt-4 space-y-2.5 text-sm text-white/80">
@@ -547,7 +648,7 @@ export default function App() {
             </div>
 
             <div className="md:col-span-4">
-              <p className="text-xs font-semibold uppercase tracking-widest text-[#E5B54F]">
+              <p className="text-xs font-semibold uppercase tracking-widest text-[#7EC4EE]">
                 School Office
               </p>
               <ul className="mt-4 space-y-2.5 text-sm text-white/80">
@@ -568,6 +669,8 @@ export default function App() {
           </div>
         </div>
       </footer>
+
+      <BackToTop />
     </div>
   );
 }

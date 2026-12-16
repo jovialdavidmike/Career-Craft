@@ -44,7 +44,7 @@ export interface GalleryPhotoItem {
 export const GALLERY_PHOTOS: GalleryPhotoItem[] = [
   {
     id: 'mtn-01',
-    image: '/assets/aistudio/mtn-01_6232f71e.jpg',
+    image: '/assets/aistudio/IMG_20261107_145418_d8037748.jpg',
     title: 'MTN mPulse Spelling Bee Regional Final 2026',
     caption: 'Our students and staff representing Career Craft Academy at the MTN competition.',
     alt: 'Career Craft Academy students in blue uniforms with staff on stage at the MTN mPulse Spelling Bee Regional Final 2026',
@@ -199,7 +199,7 @@ export const SCHOOL_CONTENT = {
     primaryCta: 'Start Admission Enquiry',
     secondaryCta: 'View Our Gallery',
     featuredPhoto: {
-      image: '/assets/aistudio/mtn-01_6232f71e.jpg',
+      image: '/assets/aistudio/IMG_20261107_145418_d8037748.jpg',
       title: 'MTN mPulse Spelling Bee Regional Final 2026',
       caption:
         'Our students and staff representing Career Craft Academy at the MTN mPulse Spelling Bee Regional Final 2026.',
@@ -305,7 +305,7 @@ export const SCHOOL_CONTENT = {
       {
         id: 'mtn-competition',
         title: 'MTN mPulse Spelling Bee',
-        image: '/assets/aistudio/mtn-01_6232f71e.jpg',
+        image: '/assets/aistudio/IMG_20261107_145418_d8037748.jpg',
         alt: 'Career Craft Academy students and staff at the MTN mPulse Spelling Bee Regional Final 2026',
         caption: 'Our students at the MTN mPulse Spelling Bee Regional Final 2026.',
         uploadHint: 'MTN mPulse Spelling Bee Highlight',

@@ -1,11 +1,11 @@
 interface AcademyCrestProps {
   className?: string;
-  variant?: 'navy' | 'gold';
+  variant?: 'navy' | 'sky';
 }
 
 export function AcademyCrest({ className = 'w-8 h-8', variant = 'navy' }: AcademyCrestProps) {
-  const strokeColor = variant === 'gold' ? '#E5B54F' : '#0B1F3A';
-  const accentColor = variant === 'gold' ? '#FFFFFF' : '#C8922A';
+  const strokeColor = variant === 'sky' ? '#7EC4EE' : '#132B4F';
+  const accentColor = variant === 'sky' ? '#FFFFFF' : '#B91C1C';
 
   return (
     <svg
